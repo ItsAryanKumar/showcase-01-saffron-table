@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="Privacy Policy" description="Privacy Policy — Saffron Table, New Delhi.">
+  <Nav />
+  <main id="main">
+    <section class="section pg-head"><div class="container">
+      <p class="label-eyebrow">Privacy Policy</p>
+      <h1 class="display">Privacy Policy</h1>
+      <div class="pg-prose" style="margin-top: 2rem; max-width: 60rem;"><p>Saffron Table respects your privacy. When you make a booking or send us a message, we collect the details you give us — your name, phone number, email address and the details of your enquiry — and use them only to handle your booking or enquiry and to contact you about it.</p><p>We do not sell your personal information to anyone. You can ask us at any time to see, correct or delete the personal information we hold about you — write to reservations@saffrontable.in and we will respond within 7 working days.</p><p>Saffron Table, 14, Lodhi Colony Market, Lodhi Road, New Delhi 110003. Email: reservations@saffrontable.in · Phone: +91 11 4150 2233.</p><p>Last updated: December 2026.</p></div>
+    </div></section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+.pg-prose p { margin-bottom: 1rem; line-height: 1.7; color: var(--muted-foreground); }
+</style>

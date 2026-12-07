@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import { posts } from "../../data/posts";
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+---
+
+<BaseLayout title={post.title} description={post.excerpt}>
+  <Nav />
+  <main id="main">
+    <section class="section pg-head"><div class="container" style="max-width: 46rem;">
+      <p class="label-eyebrow">{post.category} · {post.date} · By {post.author}</p>
+      <h1 class="display" style="font-size: 2.4rem;">{post.title}</h1>
+      <p style="color: var(--muted-foreground); font-size: 1.15rem;">{post.excerpt}</p>
+      <img src={post.image} alt={post.title} style="width:100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 14px; margin: 2rem 0;" />
+      <div class="pg-article" set:html={post.body} />
+      <p style="margin-top: 2.5rem;"><a class="button-link" href="/blog">&lt;- All stories</a> <a class="button-link" href="/menu" style="margin-left: 1rem;">Reserve a table -&gt;</a></p>
+    </div></section>
+  </main>
+  <Footer />
+</BaseLayout>
+<style>
+  .pg-article h2 { font-size: 1.5rem; margin: 2rem 0 0.75rem; }
+  .pg-article p { color: var(--muted-foreground); margin-bottom: 1rem; line-height: 1.7; }
+  .pg-article strong { color: inherit; }
+</style>

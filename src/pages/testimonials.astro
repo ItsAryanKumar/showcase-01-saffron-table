@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="Testimonials" description="What guests say about Saffron Table.">
+  <Nav />
+  <main id="main">
+    <section class="section pg-head"><div class="container">
+      <p class="label-eyebrow">Testimonials</p>
+      <h1 class="display">What our guests say</h1>
+      <p style="max-width: 60ch; color: var(--muted-foreground);">Times of India — 'Best North Indian in South Delhi, 2025' · Condé Nast Traveller — 'Delhi's 10 most romantic tables' · Zomato — 4.9 rated, 3,200+ reviews · Winner, Times Food & Nightlife Award 2024 (Best North Indian).</p>
+      <div class="pg-grid cols-2" style="margin-top: 2rem;"><article class="pg-card"><p class="pg-stars">★★★★★</p><p>“The dal makhani alone is worth the drive across Delhi. Slow, smoky, perfect. We have celebrated every family birthday here for six years.”</p><p style="margin-top:1rem;"><strong>Priya Sharma</strong><br /><span style="color: var(--muted-foreground);">Food critic, Delhi Eats</span></p></article><article class="pg-card"><p class="pg-stars">★★★★★</p><p>“Booked the Saffron Room for my parents' 40th anniversary. Flawless service, a tasting menu nobody could fault, and they even printed a menu with our names.”</p><p style="margin-top:1rem;"><strong>Arjun Malhotra</strong><br /><span style="color: var(--muted-foreground);">Guest since 2019</span></p></article><article class="pg-card"><p class="pg-stars">★★★★★</p><p>“As a chef myself I am hard to impress. The galouti kebab melts exactly as it should, and the biryani is sealed and opened at the table. Superb.”</p><p style="margin-top:1rem;"><strong>Chef Kavita Desai</strong><br /><span style="color: var(--muted-foreground);">Chef, Mumbai</span></p></article><article class="pg-card"><p class="pg-stars">★★★★★</p><p>“Best butter chicken in the city, and I say that having tried them all. The room is beautiful, the staff remember your name and your usual order.”</p><p style="margin-top:1rem;"><strong>Rahul Verma</strong><br /><span style="color: var(--muted-foreground);">Regular, Lodhi Colony</span></p></article><article class="pg-card"><p class="pg-stars">★★★★★</p><p>“We flew in from London and came here on our first night. The paneer tikka and the service were both world class. Worth every rupee.”</p><p style="margin-top:1rem;"><strong>Sarah Whitfield</strong><br /><span style="color: var(--muted-foreground);">Visitor from London</span></p></article><article class="pg-card"><p class="pg-stars">★★★★★</p><p>“The Jain menu is a revelation — no onion, no garlic, and still full of flavour. My grandmother ate happily for the first time in years.”</p><p style="margin-top:1rem;"><strong>Neha Jain</strong><br /><span style="color: var(--muted-foreground);">Guest, Gurugram</span></p></article></div>
+      <p style="margin-top: 2rem;"><a class="button-link" href="/menu">Book your table -&gt;</a></p>
+    </div></section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .pg-head { padding-top: 7rem; }
+  .pg-grid { display: grid; gap: 1.25rem; }
+  @media (min-width: 720px) { .pg-grid.cols-2 { grid-template-columns: 1fr 1fr; } .pg-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+  .pg-card { border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 1.5rem; background: rgba(255,255,255,0.03); }
+  .pg-card h3 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+  .pg-card p { color: var(--muted-foreground); }
+  .pg-price { font-size: 2rem; font-weight: 700; }
+  .pg-menu li { display: flex; gap: 1rem; align-items: baseline; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .pg-menu li:last-child { border-bottom: 0; }
+  .pg-menu .nm { flex: 1; }
+  .pg-menu .nm small { display: block; color: var(--muted-foreground); }
+  .pg-menu .pr { font-weight: 700; white-space: nowrap; }
+  .pg-gallery { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .pg-gallery { grid-template-columns: repeat(3, 1fr); } }
+  .pg-gallery figure { margin: 0; }
+  .pg-gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; }
+  .pg-gallery figcaption { color: var(--muted-foreground); font-size: 0.9rem; margin-top: 0.5rem; }
+  .pg-faq details { border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; background: rgba(255,255,255,0.03); }
+  .pg-faq summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
+  .pg-faq p { color: var(--muted-foreground); margin-top: 0.5rem; }
+  .pg-team img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 12px; }
+  .pg-stars { color: #f59e0b; letter-spacing: 0.1em; }
+</style>
+

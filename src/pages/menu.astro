@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import ReservationForm from "../components/ReservationForm.astro";
+---
+
+<BaseLayout title="Menu" description="Saffron Table is a premium North Indian restaurant in New Delhi serving slow-cooked curries, tandoor classics and royal Mughlai dishes in a warm, elegant dining room.">
+  <Nav />
+  <main id="main">
+    <section class="section pg-head"><div class="container">
+      <p class="label-eyebrow">Menu</p>
+      <h1 class="display">The menu</h1>
+      <p style="max-width: 60ch; color: var(--muted-foreground);">Everything is cooked to order in our charcoal tandoor. Prices include all taxes; a 10% service charge applies to dine-in. Ask for the Jain menu (no onion, garlic or root vegetables) or the vegan menu.</p>
+      <div class="section-grid" style="margin-top: 2rem;">
+        <div>
+<h2 class="display" style="font-size:1.6rem; margin: 2.5rem 0 0.5rem;">Starters & Kebabs</h2><ul class="pg-menu"><li><span class="nm"><strong>Galouti Kebab (4 pc)</strong><small>Melt-in-the-mouth lamb kebabs, ulte tawa paratha, mint chutney</small></span><span class="pr">₹495</span></li><li><span class="nm"><strong>Paneer Tikka Angara</strong><small>Charred cottage cheese, smoked yoghurt, pickled onions</small></span><span class="pr">₹425</span></li><li><span class="nm"><strong>Tandoori Prawns</strong><small>Ajwain-marinated prawns, charcoal tandoor, lemon butter</small></span><span class="pr">₹795</span></li><li><span class="nm"><strong>Samosa Chaat</strong><small>Crushed samosa, chole, yoghurt, tamarind, sev</small></span><span class="pr">₹295</span></li><li><span class="nm"><strong>Dahi ke Kebab</strong><small>Crisp hung-curd patties, green chutney</small></span><span class="pr">₹345</span></li></ul>
+<h2 class="display" style="font-size:1.6rem; margin: 2.5rem 0 0.5rem;">Mains — Curries & Mughlai</h2><ul class="pg-menu"><li><span class="nm"><strong>Old Delhi Butter Chicken</strong><small>Our signature since 2014 — tomato-makhani, kasuri methi, cream</small></span><span class="pr">₹645</span></li><li><span class="nm"><strong>Dal Makhani</strong><small>Black urad slow-cooked 24 hours over embers, white butter</small></span><span class="pr">₹395</span></li><li><span class="nm"><strong>Rogan Josh</strong><small>Kashmiri lamb, ratan jot, whole spices</small></span><span class="pr">₹695</span></li><li><span class="nm"><strong>Paneer Lababdar</strong><small>Paneer, tomato-cashew gravy, cream, kasuri methi</small></span><span class="pr">₹495</span></li><li><span class="nm"><strong>Subz Miloni</strong><small>Seasonal vegetables, coconut-milk korma, toasted nuts</small></span><span class="pr">₹425</span></li><li><span class="nm"><strong>Dum Biryani (Chicken / Veg)</strong><small>Sealed handi, saffron, birista, mirchi ka salan</small></span><span class="pr">₹595 / ₹495</span></li></ul>
+<h2 class="display" style="font-size:1.6rem; margin: 2.5rem 0 0.5rem;">Breads & Rice</h2><ul class="pg-menu"><li><span class="nm"><strong>Butter Naan</strong><small>Charcoal tandoor, white butter</small></span><span class="pr">₹95</span></li><li><span class="nm"><strong>Garlic Chilli Naan</strong><small>Garlic, green chilli, coriander</small></span><span class="pr">₹125</span></li><li><span class="nm"><strong>Laccha Paratha</strong><small>Sixteen-layer whole-wheat paratha</small></span><span class="pr">₹115</span></li><li><span class="nm"><strong>Jeera Rice</strong><small>Basmati, cumin, ghee</small></span><span class="pr">₹245</span></li></ul>
+<h2 class="display" style="font-size:1.6rem; margin: 2.5rem 0 0.5rem;">Desserts & Drinks</h2><ul class="pg-menu"><li><span class="nm"><strong>Saffron Rasmalai Cheesecake</strong><small>Ananya's signature — rasmalai, saffron, pistachio</small></span><span class="pr">₹345</span></li><li><span class="nm"><strong>Smoked Gulab Jamun (2 pc)</strong><small>Flame-smoked, rabri, rose</small></span><span class="pr">₹245</span></li><li><span class="nm"><strong>Kulfi Falooda</strong><small>Malai kulfi, falooda, basil seeds, rose syrup</small></span><span class="pr">₹295</span></li><li><span class="nm"><strong>Masala Chai / Filter Coffee</strong><small>Brewed to order</small></span><span class="pr">₹145</span></li><li><span class="nm"><strong>Mango Lassi</strong><small>Alphonso mango, hung curd</small></span><span class="pr">₹195</span></li></ul>
+          <p style="color: var(--muted-foreground); font-size: 0.9rem; margin-top: 2rem;">Dietary notes: all breads are made in-house. Please tell us about nut or gluten allergies when you book — the kitchen keeps a separate station for Jain and vegan cooking.</p>
+        </div>
+        <div>
+          <h2 class="display" style="font-size:1.6rem;">Reserve a table</h2>
+          <p style="color: var(--muted-foreground);">Book below and we will call to confirm within 30 minutes during opening hours. Tables are held for 15 minutes past the hour.</p>
+          <div style="margin-top: 1.5rem;"><ReservationForm /></div>
+        </div>
+      </div>
+    </div></section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .pg-head { padding-top: 7rem; }
+  .pg-grid { display: grid; gap: 1.25rem; }
+  @media (min-width: 720px) { .pg-grid.cols-2 { grid-template-columns: 1fr 1fr; } .pg-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+  .pg-card { border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 1.5rem; background: rgba(255,255,255,0.03); }
+  .pg-card h3 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+  .pg-card p { color: var(--muted-foreground); }
+  .pg-price { font-size: 2rem; font-weight: 700; }
+  .pg-menu li { display: flex; gap: 1rem; align-items: baseline; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .pg-menu li:last-child { border-bottom: 0; }
+  .pg-menu .nm { flex: 1; }
+  .pg-menu .nm small { display: block; color: var(--muted-foreground); }
+  .pg-menu .pr { font-weight: 700; white-space: nowrap; }
+  .pg-gallery { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .pg-gallery { grid-template-columns: repeat(3, 1fr); } }
+  .pg-gallery figure { margin: 0; }
+  .pg-gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; }
+  .pg-gallery figcaption { color: var(--muted-foreground); font-size: 0.9rem; margin-top: 0.5rem; }
+  .pg-faq details { border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; background: rgba(255,255,255,0.03); }
+  .pg-faq summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
+  .pg-faq p { color: var(--muted-foreground); margin-top: 0.5rem; }
+  .pg-team img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 12px; }
+  .pg-stars { color: #f59e0b; letter-spacing: 0.1em; }
+</style>
+

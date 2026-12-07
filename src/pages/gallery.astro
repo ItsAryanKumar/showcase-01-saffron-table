@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="Gallery" description="Photos from Saffron Table, New Delhi.">
+  <Nav />
+  <main id="main">
+    <section class="section pg-head"><div class="container">
+      <p class="label-eyebrow">Gallery</p>
+      <h1 class="display">Take a look around</h1>
+      <p style="max-width: 60ch; color: var(--muted-foreground);">The dining room, the tandoor and the dishes — photographed at Saffron Table.</p>
+      <div class="pg-gallery" style="margin-top: 2rem;"><figure><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80" alt="Candle-lit dining room" loading="lazy" /><figcaption>The main dining room at dusk</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80" alt="Butter chicken and naan" loading="lazy" /><figcaption>Old Delhi butter chicken</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=1200&q=80" alt="Paneer tikka" loading="lazy" /><figcaption>Paneer tikka from the charcoal tandoor</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=1200&q=80" alt="Dum biryani" loading="lazy" /><figcaption>Dum biryani, sealed and opened at the table</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Restaurant interior" loading="lazy" /><figcaption>The Saffron Room — private dining for 16</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=80" alt="Samosas with chutney" loading="lazy" /><figcaption>Samosa chaat, a lunch favourite</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=80" alt="Guests dining" loading="lazy" /><figcaption>Sunday lunch service</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1200&q=80" alt="Plated dish" loading="lazy" /><figcaption>Chef's tasting plate</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=1200&q=80" alt="Dinner table setting" loading="lazy" /><figcaption>Table for two, anniversary setup</figcaption></figure></div>
+    </div></section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .pg-head { padding-top: 7rem; }
+  .pg-grid { display: grid; gap: 1.25rem; }
+  @media (min-width: 720px) { .pg-grid.cols-2 { grid-template-columns: 1fr 1fr; } .pg-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+  .pg-card { border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 1.5rem; background: rgba(255,255,255,0.03); }
+  .pg-card h3 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+  .pg-card p { color: var(--muted-foreground); }
+  .pg-price { font-size: 2rem; font-weight: 700; }
+  .pg-menu li { display: flex; gap: 1rem; align-items: baseline; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .pg-menu li:last-child { border-bottom: 0; }
+  .pg-menu .nm { flex: 1; }
+  .pg-menu .nm small { display: block; color: var(--muted-foreground); }
+  .pg-menu .pr { font-weight: 700; white-space: nowrap; }
+  .pg-gallery { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .pg-gallery { grid-template-columns: repeat(3, 1fr); } }
+  .pg-gallery figure { margin: 0; }
+  .pg-gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; }
+  .pg-gallery figcaption { color: var(--muted-foreground); font-size: 0.9rem; margin-top: 0.5rem; }
+  .pg-faq details { border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; background: rgba(255,255,255,0.03); }
+  .pg-faq summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
+  .pg-faq p { color: var(--muted-foreground); margin-top: 0.5rem; }
+  .pg-team img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 12px; }
+  .pg-stars { color: #f59e0b; letter-spacing: 0.1em; }
+</style>
+

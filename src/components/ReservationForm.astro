@@ -1,0 +1,86 @@
+---
+/* Table reservation with instant confirmation (no backend). */
+---
+<div>
+  <form id="reservation-form" class="reservation-form reveal">
+    <p class="label-eyebrow">Request a table</p>
+    <div class="form-grid">
+      <div class="form-field--full">
+        <label class="label-eyebrow" for="name">Full name <span aria-hidden="true">*</span></label>
+        <input id="name" name="name" autocomplete="name" required />
+      </div>
+      <div>
+        <label class="label-eyebrow" for="email">Email <span aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <div>
+        <label class="label-eyebrow" for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" />
+      </div>
+      <div>
+        <label class="label-eyebrow" for="date">Date <span aria-hidden="true">*</span></label>
+        <input id="date" name="date" type="date" required />
+      </div>
+      <div>
+        <label class="label-eyebrow" for="guests">Guests</label>
+        <select id="guests" name="guests">
+          {["1", "2", "3", "4", "5", "6", "7", "8", "9–16 (Saffron Room)"].map((option) => <option value={option}>{option}</option>)}
+        </select>
+      </div>
+      <div class="form-field--full">
+        <label class="label-eyebrow" for="time">Seating</label>
+        <select id="time" name="time">
+          {["12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM", "3:00 PM", "7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM", "9:00 PM", "9:30 PM", "10:00 PM"].map((option) => <option value={option}>{option}</option>)}
+        </select>
+      </div>
+      <div class="form-field--full">
+        <label class="label-eyebrow" for="occasion">Special occasion</label>
+        <select id="occasion" name="occasion">
+          {["None", "Anniversary", "Birthday", "Engagement", "Family celebration", "Business dinner"].map((option) => (
+            <option value={option}>{option}</option>
+          ))}
+        </select>
+      </div>
+      <div class="form-field--full">
+        <label class="label-eyebrow" for="note">A note for the kitchen</label>
+        <textarea id="note" name="note" rows="3" placeholder="Allergies, Jain / vegan needs, high chair, anything we should know."></textarea>
+      </div>
+    </div>
+    <button class="form-button" type="submit">Request seat <span aria-hidden="true">-&gt;</span></button>
+    <p style="color: var(--muted-foreground); font-size: 0.85rem;">No advance payment. Free cancellation up to 3 hours before your slot.</p>
+  </form>
+  <div id="reservation-success" class="reservation-form reveal" style="display:none; text-align:center;">
+    <p class="label-eyebrow">Confirmed</p>
+    <h3 class="display" style="font-size: 1.8rem;">Your table is reserved!</h3>
+    <p>Booking reference: <strong id="res-ref"></strong></p>
+    <p id="res-summary"></p>
+    <p style="color: var(--muted-foreground); font-size: 0.9rem;">We will call you to confirm within 30 minutes during opening hours. Show this reference at the door.</p>
+    <button id="res-again" class="form-button" type="button">Make another booking</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var form = document.getElementById('reservation-form');
+    var success = document.getElementById('reservation-success');
+    var dateInput = document.getElementById('date');
+    if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fd = new FormData(form);
+      var ref = 'ST-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('res-ref').textContent = ref;
+      document.getElementById('res-summary').textContent =
+        fd.get('name') + ' · ' + fd.get('guests') + ' guests · ' + fd.get('date') + ' at ' + fd.get('time') +
+        (fd.get('occasion') && fd.get('occasion') !== 'None' ? ' · ' + fd.get('occasion') : '');
+      form.style.display = 'none';
+      success.style.display = 'block';
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    document.getElementById('res-again').addEventListener('click', function () {
+      form.reset();
+      success.style.display = 'none';
+      form.style.display = 'block';
+    });
+  })();
+</script>

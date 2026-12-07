@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="Terms of Service" description="Terms of Service — Saffron Table, New Delhi.">
+  <Nav />
+  <main id="main">
+    <section class="section pg-head"><div class="container">
+      <p class="label-eyebrow">Terms of Service</p>
+      <h1 class="display">Terms of Service</h1>
+      <div class="pg-prose" style="margin-top: 2rem; max-width: 60rem;"><p>These terms apply to your use of the Saffron Table website and to bookings made through it.</p><p>Bookings made through this website are confirmed when you see the on-screen confirmation and receive your booking reference. Prices shown include all taxes unless stated otherwise. Tables are held for 15 minutes past the booking time.</p><p>Cancellations are free up to 3 hours before your slot. All content on this website — including prices, opening hours and availability — is believed correct at the time of publication but may change without notice.</p><p>These terms are governed by the laws of India.</p><p>Saffron Table, 14, Lodhi Colony Market, Lodhi Road, New Delhi 110003. Email: reservations@saffrontable.in · Phone: +91 11 4150 2233.</p><p>Last updated: December 2026.</p></div>
+    </div></section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+.pg-prose p { margin-bottom: 1rem; line-height: 1.7; color: var(--muted-foreground); }
+</style>

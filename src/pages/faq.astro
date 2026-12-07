@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="FAQ" description="Frequently asked questions about Saffron Table.">
+  <Nav />
+  <main id="main">
+    <section class="section pg-head"><div class="container">
+      <p class="label-eyebrow">FAQ</p>
+      <h1 class="display">Frequently asked questions</h1>
+      <p style="max-width: 60ch; color: var(--muted-foreground);">Everything people usually ask us. Still unsure? Call +91 11 4150 2233 or write to reservations@saffrontable.in.</p>
+      <div class="pg-faq" style="margin-top: 2rem; max-width: 60rem;"><details><summary>Do I need a reservation?</summary><p>Reservations are recommended, especially Friday to Sunday evenings when we are usually full by 7:30 PM. Walk-ins are welcome at lunch and at the bar counter. You can book online in under a minute.</p></details><details><summary>Do you serve Jain and vegan food?</summary><p>Yes. We have a dedicated Jain menu (no onion, garlic or root vegetables) and a vegan menu with coconut-milk curries, tandoor vegetables and dairy-free desserts. Tell us when you book and the kitchen will prepare accordingly.</p></details><details><summary>Is there a dress code?</summary><p>Smart casual. We ask guests to avoid shorts, flip-flops and gym wear in the main dining room in the evening. The Saffron Room has no formal dress code for private events.</p></details><details><summary>Do you cater or do takeaway?</summary><p>Yes — takeaway and delivery within 6 km via our own riders, and full catering for weddings and corporate events from 50 to 500 guests. Call us at least 72 hours ahead for catering.</p></details><details><summary>Is parking available?</summary><p>Complimentary valet parking is available every evening from 6:30 PM. We are also a 5-minute walk from Jor Bagh metro station (Yellow Line, Gate 2).</p></details><details><summary>Can you host large celebrations?</summary><p>The Saffron Room seats 16, and the full restaurant can be booked privately for up to 80 guests on weekday lunches. Ask about our celebration packages — they include a cake, flowers and a dedicated server.</p></details></div>
+    </div></section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .pg-head { padding-top: 7rem; }
+  .pg-grid { display: grid; gap: 1.25rem; }
+  @media (min-width: 720px) { .pg-grid.cols-2 { grid-template-columns: 1fr 1fr; } .pg-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+  .pg-card { border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 1.5rem; background: rgba(255,255,255,0.03); }
+  .pg-card h3 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+  .pg-card p { color: var(--muted-foreground); }
+  .pg-price { font-size: 2rem; font-weight: 700; }
+  .pg-menu li { display: flex; gap: 1rem; align-items: baseline; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .pg-menu li:last-child { border-bottom: 0; }
+  .pg-menu .nm { flex: 1; }
+  .pg-menu .nm small { display: block; color: var(--muted-foreground); }
+  .pg-menu .pr { font-weight: 700; white-space: nowrap; }
+  .pg-gallery { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .pg-gallery { grid-template-columns: repeat(3, 1fr); } }
+  .pg-gallery figure { margin: 0; }
+  .pg-gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; }
+  .pg-gallery figcaption { color: var(--muted-foreground); font-size: 0.9rem; margin-top: 0.5rem; }
+  .pg-faq details { border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; background: rgba(255,255,255,0.03); }
+  .pg-faq summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
+  .pg-faq p { color: var(--muted-foreground); margin-top: 0.5rem; }
+  .pg-team img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 12px; }
+  .pg-stars { color: #f59e0b; letter-spacing: 0.1em; }
+</style>
+

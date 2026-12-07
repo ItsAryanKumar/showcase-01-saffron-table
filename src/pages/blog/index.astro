@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<BaseLayout title="Journal" description="Stories from the Saffron Table kitchen.">
+  <Nav />
+  <main id="main">
+    <section class="section pg-head"><div class="container">
+      <p class="label-eyebrow">Journal</p>
+      <h1 class="display">From our kitchen</h1>
+      <p style="max-width: 60ch; color: var(--muted-foreground);">Stories, guides and notes from the Saffron Table kitchen — recipes, techniques and the people behind them.</p>
+      <div class="pg-grid cols-3" style="margin-top: 2rem;">
+<article class="pg-card"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1600&q=80" alt="The story of our butter chicken — a recipe from Old Delhi, 1962" loading="lazy" style="width:100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px;" /><p class="label-eyebrow" style="margin-top:1rem;">Stories · 2026-11-18</p><h3>The story of our butter chicken — a recipe from Old Delhi, 1962</h3><p>How a family recipe travelled from a kitchen in Old Delhi to our tandoor in Lodhi Colony — and why we still cook it exactly the same way.</p><p style="margin-top:1rem;"><a class="button-link" href="/blog/story-of-our-butter-chicken">Read the story -&gt;</a></p></article><article class="pg-card"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=1600&q=80" alt="What makes a great dum biryani? A cook's guide" loading="lazy" style="width:100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px;" /><p class="label-eyebrow" style="margin-top:1rem;">Guides · 2026-10-02</p><h3>What makes a great dum biryani? A cook's guide</h3><p>Sealed dough, slow steam, saffron on top — the five things that separate a real dum biryani from a pot of flavoured rice.</p><p style="margin-top:1rem;"><a class="button-link" href="/blog/guide-to-dum-biryani">Read the story -&gt;</a></p></article><article class="pg-card"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80" alt="Eating Jain or vegan in Delhi? Our kitchen, explained" loading="lazy" style="width:100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px;" /><p class="label-eyebrow" style="margin-top:1rem;">Guides · 2026-08-21</p><h3>Eating Jain or vegan in Delhi? Our kitchen, explained</h3><p>No onion, no garlic, no root vegetables — and still a full menu. How our kitchen cooks Jain and vegan food without compromise.</p><p style="margin-top:1rem;"><a class="button-link" href="/blog/jain-vegan-menu-delhi">Read the story -&gt;</a></p></article>
+      </div>
+    </div></section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .pg-head { padding-top: 7rem; }
+  .pg-grid { display: grid; gap: 1.25rem; }
+  @media (min-width: 720px) { .pg-grid.cols-2 { grid-template-columns: 1fr 1fr; } .pg-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+  .pg-card { border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 1.5rem; background: rgba(255,255,255,0.03); }
+  .pg-card h3 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+  .pg-card p { color: var(--muted-foreground); }
+  .pg-price { font-size: 2rem; font-weight: 700; }
+  .pg-menu li { display: flex; gap: 1rem; align-items: baseline; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .pg-menu li:last-child { border-bottom: 0; }
+  .pg-menu .nm { flex: 1; }
+  .pg-menu .nm small { display: block; color: var(--muted-foreground); }
+  .pg-menu .pr { font-weight: 700; white-space: nowrap; }
+  .pg-gallery { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .pg-gallery { grid-template-columns: repeat(3, 1fr); } }
+  .pg-gallery figure { margin: 0; }
+  .pg-gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; }
+  .pg-gallery figcaption { color: var(--muted-foreground); font-size: 0.9rem; margin-top: 0.5rem; }
+  .pg-faq details { border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; background: rgba(255,255,255,0.03); }
+  .pg-faq summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
+  .pg-faq p { color: var(--muted-foreground); margin-top: 0.5rem; }
+  .pg-team img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 12px; }
+  .pg-stars { color: #f59e0b; letter-spacing: 0.1em; }
+</style>
+
